@@ -49,7 +49,7 @@ class Nowplaying : Fragment() {
         _binding = FragmentNowplayingBinding.inflate(inflater, container, false)
 
         // Initialize the fragment as invisible initially
-        binding.root.visibility = View.INVISIBLE
+        binding.root.visibility = View.GONE
 
         // Set up click listeners
         binding.miniPlayerPlayPause.setOnClickListener {
@@ -115,7 +115,7 @@ class Nowplaying : Fragment() {
 
     }
 
-    private fun setNowplayingLayout() {
+    private fun setNowplayingLayout(changeTrack: Boolean = false) {
 
 
         if (player.musicservice?.mediaPlayer != null &&
@@ -128,7 +128,7 @@ class Nowplaying : Fragment() {
             // Load album art with Glide
             Glide.with(this)
                 .load(PlayermusicList[position].imageuri)
-                .apply(RequestOptions.placeholderOf(R.drawable.musical_icon))
+                .apply(RequestOptions.placeholderOf(PlayermusicList[position].fallbackCover))
                 .centerCrop()
                 .into(binding.miniPlayerImage)
 
@@ -138,25 +138,21 @@ class Nowplaying : Fragment() {
 
             // Set song details
             binding.songNameFrag.text = PlayermusicList[position].title
-            binding.artistFrag.text = PlayermusicList[position].singer
+            binding.artistFrag.text = PlayermusicList[position].artistLabel
 
-            // Update play/pause button based on current state
-            updatePlayPauseButton()
-
-            musicservice!!.mediaPlayer?.let {
-                it.stop()
-                it.reset()
-                it.release()
+            // Returning to the library must not restart the active track.
+            if (changeTrack) {
+                val service = musicservice ?: return
+                service.mediaPlayer?.release()
+                service.mediaPlayer = MediaPlayer().apply {
+                    setDataSource(PlayermusicList[position].path)
+                    prepare()
+                    start()
+                }
+                service.currentSongPos = position
+                isPlaying = true
             }
-            musicservice!!.mediaPlayer = null
-
-            musicservice!!.mediaPlayer = MediaPlayer()
-            musicservice!!.mediaPlayer!!.reset()
-            musicservice!!.mediaPlayer!!.setDataSource(PlayermusicList[position].path)
-            musicservice!!.mediaPlayer!!.prepare()
-            musicservice!!.mediaPlayer!!.start()
-
-
+            updatePlayPauseButton()
             setdynamicBackgroundColor()
         }
     }
@@ -211,7 +207,7 @@ class Nowplaying : Fragment() {
             } else {
                 position++
             }
-            setNowplayingLayout()
+            setNowplayingLayout(changeTrack = true)
             player.musicservice!!.showNotification()
         }
 
@@ -226,12 +222,14 @@ class Nowplaying : Fragment() {
         } else {
             position--
         }
-        setNowplayingLayout()
+        setNowplayingLayout(changeTrack = true)
         player.musicservice!!.showNotification()
     }
 
     fun setdynamicBackgroundColor() {
-        var dynamic_imageUri = PlayermusicList[position].imageuri.toString()
+        val dynamic_imageUri = PlayermusicList[position].imageuri
+        val target = binding.root
+        target.setBackgroundResource(R.drawable.roundcorner_nowplaying)
 
         Glide.with(this)
             .asBitmap()
@@ -243,24 +241,24 @@ class Nowplaying : Fragment() {
                 ) {
 
                     Palette.from(resource).generate { palette ->
+                        // The palette can arrive after a swipe or view recreation.
+                        if (view !== target || PlayermusicList.getOrNull(position)?.imageuri != dynamic_imageUri) return@generate
                         palette?.let {
 
                             val dominantColor = it.getDominantColor(Color.parseColor("#2C2C2C"))
-                            applyBackgroundColor(dominantColor)
+                            applyBackgroundColor(target, dominantColor)
                         }
                     }
                 }
 
 
-                override fun onLoadCleared(placeholder: Drawable?) {
-                    binding.root.setBackgroundColor(Color.parseColor("#2C2C2C"))
-                }
+                override fun onLoadCleared(placeholder: Drawable?) = Unit
             })
     }
 
-    private fun applyBackgroundColor(dominantColor: Int) {
+    private fun applyBackgroundColor(target: View, dominantColor: Int) {
 
-        val radius = 18f
+        val radius = 8f * resources.displayMetrics.density
         val roundedBackground = GradientDrawable()
         roundedBackground.shape = GradientDrawable.RECTANGLE
         roundedBackground.cornerRadius = radius
@@ -268,13 +266,13 @@ class Nowplaying : Fragment() {
         val backgroundTint = ColorUtils.blendARGB(
             dominantColor,
             Color.BLACK,
-            0.30f
+            0.56f
         )
         val finalBackground = ColorUtils.setAlphaComponent(backgroundTint, 230)
         //binding.root.setBackgroundColor(finalBackground)
 
         roundedBackground.setColor(finalBackground)
-        binding.root.background = roundedBackground
+        target.background = roundedBackground
     }
 
 }

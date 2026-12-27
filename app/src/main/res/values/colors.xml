@@ -3,25 +3,27 @@
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
     <color name="SpBlack">#121212</color>
-    <color name="moBlack">#20211A</color>
-    <color name="green">#76FF03</color>
+    <color name="moBlack">#202020</color>
+    <color name="green">#1ED760</color>
 
-    <color name="pink">#F50057</color>
+    <color name="pink">#BD1954</color>
     <color name="Darkgreen">#1B5E20</color>
-    <color name="violet">#D500F9</color>
+    <color name="violet">#9132A8</color>
     <color name="Dblue">#1A237E</color>
 
 
-    <color name="PURPLE">#B9A9ED</color>
+    <color name="PURPLE">#644DAB</color>
     <color name="lGREEN">#3E6E03</color>
-    <color name="ORANGE">#EF6C00</color>
+    <color name="ORANGE">#B4471B</color>
     <color name="PUNJABIPURPLE">#D81B60</color>
-    <color name="RED">#FF3D00</color>
-    <color name="ASH">#617C58</color>
-    <color name="SANDEL">#FFAA5E</color>
+    <color name="RED">#AF3722</color>
+    <color name="ASH">#48664F</color>
+    <color name="SANDEL">#A74623</color>
     <color name="BROWN">#82440E</color>
-    <color name="LBLUE">#00ACC1</color>
+    <color name="LBLUE">#006E83</color>
 
 
 
+    <color name="subdued">#B8B8B8</color>
+    <color name="selected_track">#193D2A</color>
 </resources>

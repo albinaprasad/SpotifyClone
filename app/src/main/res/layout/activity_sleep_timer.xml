@@ -37,6 +37,7 @@
             </TextView>
 
             <com.google.android.material.button.MaterialButton
+                style="@style/SheetAction"
                 android:id="@+id/fiveMin"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -54,10 +55,11 @@
                 app:layout_constraintWidth_max="600dp" />
 
             <com.google.android.material.button.MaterialButton
+                style="@style/SheetAction"
                 android:id="@+id/TenMin"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="18dp"
+                android:layout_marginTop="6dp"
                 android:backgroundTint="@color/moBlack"
                 android:gravity="start|center_vertical"
                 android:minHeight="48dp"
@@ -72,10 +74,11 @@
                 app:layout_constraintWidth_max="600dp" />
 
             <com.google.android.material.button.MaterialButton
+                style="@style/SheetAction"
                 android:id="@+id/FifteenMin"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="18dp"
+                android:layout_marginTop="6dp"
                 android:backgroundTint="@color/moBlack"
                 android:gravity="start|center_vertical"
                 android:minHeight="48dp"
@@ -90,10 +93,11 @@
                 app:layout_constraintWidth_max="600dp" />
 
             <com.google.android.material.button.MaterialButton
+                style="@style/SheetAction"
                 android:id="@+id/ThirtyMin"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="18dp"
+                android:layout_marginTop="6dp"
                 android:backgroundTint="@color/moBlack"
                 android:gravity="start|center_vertical"
                 android:minHeight="48dp"
@@ -108,10 +112,11 @@
                 app:layout_constraintWidth_max="600dp" />
 
             <com.google.android.material.button.MaterialButton
+                style="@style/SheetAction"
                 android:id="@+id/FortyFiveMin"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="18dp"
+                android:layout_marginTop="6dp"
                 android:backgroundTint="@color/moBlack"
                 android:gravity="start|center_vertical"
                 android:minHeight="48dp"
@@ -126,10 +131,11 @@
                 app:layout_constraintWidth_max="600dp" />
 
             <com.google.android.material.button.MaterialButton
+                style="@style/SheetAction"
                 android:id="@+id/oneHr"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="18dp"
+                android:layout_marginTop="6dp"
                 android:backgroundTint="@color/moBlack"
                 android:gravity="start|center_vertical"
                 android:minHeight="48dp"
@@ -144,10 +150,11 @@
                 app:layout_constraintWidth_max="600dp" />
 
             <com.google.android.material.button.MaterialButton
+                style="@style/SheetAction"
                 android:id="@+id/EndOfTrakBtn"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="18dp"
+                android:layout_marginTop="6dp"
                 android:backgroundTint="@color/moBlack"
                 android:gravity="start|center_vertical"
                 android:minHeight="48dp"

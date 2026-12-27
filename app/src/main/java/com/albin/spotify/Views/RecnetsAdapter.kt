@@ -30,7 +30,7 @@ class RecnetsAdapter(val context: Context,var recentPlaylists: ArrayList<Music>,
                 .imageuri
         ).apply(
             RequestOptions()
-                .placeholder(R.drawable.musical_icon)
+                .placeholder(recentPlaylists[position].fallbackCover)
         )
             .into(holder.jumpBackInBinding.songIMG)
 

@@ -4,26 +4,29 @@
     android:layout_width="match_parent"
     android:id="@+id/card"
     android:layout_height="wrap_content"
-    android:layout_margin="8dp"
-    app:cardCornerRadius="12dp"
-    app:cardElevation="4dp">
+    app:strokeWidth="0dp"
+    app:cardBackgroundColor="@android:color/transparent"
+    app:cardCornerRadius="0dp"
+    app:cardElevation="0dp">
 
     <LinearLayout
         android:id="@+id/mainLL"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
-        android:background="#121212"
-        android:padding="12dp"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:paddingTop="8dp"
+        android:paddingBottom="8dp"
         android:gravity="center_vertical">
 
         <!-- Album Art -->
         <com.google.android.material.imageview.ShapeableImageView
             android:id="@+id/albumArt"
-            android:layout_width="60dp"
-            android:layout_height="60dp"
+            android:layout_width="52dp"
+            android:layout_height="52dp"
             android:layout_marginEnd="12dp"
-            app:shapeAppearanceOverlay="@style/corner_radius"
+            app:shapeAppearanceOverlay="@style/corner_radius_small"
             android:scaleType="centerCrop"
             android:src="@drawable/img"
             android:contentDescription="Album artwork" />
@@ -42,8 +45,8 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="Song Name"
-                android:textSize="18sp"
-                android:textStyle="bold"
+                android:textSize="16sp"
+                android:fontFamily="sans-serif-medium"
                 android:textColor="@android:color/white"
                 android:maxLines="1"
                 android:ellipsize="end"
@@ -52,13 +55,12 @@
             <!-- Song Details -->
             <TextView
                 android:id="@+id/songDetails"
-                android:layout_marginTop="2dp"
+                android:fontFamily="sans-serif"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="Artist • Album"
-                android:textSize="15sp"
-                android:textColor="@android:color/white"
-                android:alpha="0.8"
+                android:textSize="13sp"
+                android:textColor="@color/subdued"
                 android:maxLines="1"
                 android:ellipsize="end" />
 
@@ -70,9 +72,8 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="0:00"
-            android:textSize="14sp"
-            android:textColor="@android:color/white"
-            android:alpha="0.9"
+            android:textSize="12sp"
+            android:textColor="@color/subdued"
             android:minWidth="40dp"
             android:gravity="center" />
 

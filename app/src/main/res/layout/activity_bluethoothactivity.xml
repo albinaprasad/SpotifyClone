@@ -30,6 +30,7 @@
         </TextView>
 
         <com.google.android.material.button.MaterialButton
+                style="@style/SheetAction"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="24dp"
@@ -41,7 +42,7 @@
             android:backgroundTint="@color/moBlack"
             app:cornerRadius="9dp"
             app:iconTint="@color/green"
-            app:iconSize="23sp"
+            app:iconSize="24dp"
             app:icon="@drawable/mobile">
 
         </com.google.android.material.button.MaterialButton>
@@ -60,20 +61,19 @@
         </androidx.recyclerview.widget.RecyclerView>
 
         <com.google.android.material.button.MaterialButton
+                style="@style/SheetAction"
             android:layout_width="match_parent"
             android:id="@+id/searchBt"
             android:layout_height="wrap_content"
             android:text="Find Bluetooth devices"
-            android:textSize="9sp"
+            android:textSize="15sp"
             android:gravity="center"
             android:backgroundTint="@color/moBlack"
             app:cornerRadius="6dp"
             app:iconTint="@color/white"
-            app:iconSize="23sp"
+            app:iconSize="24dp"
             app:iconGravity="top"
             app:icon="@drawable/bluethooth"/>
     </LinearLayout>
 
 </androidx.coordinatorlayout.widget.CoordinatorLayout>
-
-

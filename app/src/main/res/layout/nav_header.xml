@@ -1,33 +1,25 @@
-<?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
-    android:layout_height="200dp"
-    android:background="#121212"
-
-    android:orientation="vertical"
-    android:paddingLeft="20dp"
-    android:paddingTop="20dp"
-    android:paddingRight="20dp"
-   >
+    android:layout_height="168dp"
+    android:background="@drawable/library_wash"
+    android:gravity="bottom"
+    android:padding="20dp"
+    android:orientation="vertical">
 
     <com.google.android.material.imageview.ShapeableImageView
         android:id="@+id/imageView"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginLeft="20dp"
-        app:shapeAppearanceOverlay="@style/corner_radius"
-        app:srcCompat="@mipmap/ic_launcher_round" />
+        android:layout_width="56dp"
+        android:layout_height="56dp"
+        android:src="@drawable/cover_fallback"
+        app:shapeAppearanceOverlay="@style/AlbumCorners" />
 
     <TextView
-        android:layout_marginTop="20dp"
+        style="@style/MusicHeading"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="WELCOME"
-        android:layout_marginLeft="20dp"
-        android:textSize="18sp"
-        android:textColor="@color/white">
-
-    </TextView>
+        android:layout_marginTop="10dp"
+        android:text="@string/your_music" />
 
 </LinearLayout>

@@ -23,6 +23,16 @@ android {
 
 
     buildTypes {
+        // Install the UI preview beside the regular app with separate preferences.
+        create("preview") {
+            initWith(getByName("debug"))
+            applicationIdSuffix = ".preview"
+            versionNameSuffix = "-preview"
+            isDebuggable = false
+            signingConfig = signingConfigs.getByName("debug")
+            matchingFallbacks += "debug"
+        }
+
         release {
             isMinifyEnabled = false
             proguardFiles(

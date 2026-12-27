@@ -56,14 +56,14 @@ class PlayListAdapter(var context: Context, var PlaylistsList: ArrayList<Playlis
         if (createPlaylist.musicPlaylitObj.ref[position].playlist.isNotEmpty()) {
             Glide.with(context)
                 .load(createPlaylist.musicPlaylitObj.ref[position].playlist[0].imageuri)
-                .apply(RequestOptions().placeholder(R.drawable.musical_icon))
-                .circleCrop()
+                .apply(RequestOptions().placeholder(createPlaylist.musicPlaylitObj.ref[position].playlist[0].fallbackCover))
+                .centerCrop()
                 .into(holder.playlitsItemBinding.playlistImage)
         } else {
             // Load default image if playlist is empty
             Glide.with(context)
-                .load(R.drawable.musical_icon)
-                .circleCrop()
+                .load(R.drawable.cover_fallback)
+                .centerCrop()
                 .into(holder.playlitsItemBinding.playlistImage)
         }
     }

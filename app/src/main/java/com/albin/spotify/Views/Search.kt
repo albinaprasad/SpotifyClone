@@ -10,6 +10,7 @@ import android.view.View.SYSTEM_UI_FLAG_FULLSCREEN
 import android.view.View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
 import android.view.View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY
 import android.widget.Toast
+import androidx.activity.SystemBarStyle
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.GravityCompat
@@ -35,12 +36,12 @@ class Search : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
 
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
+        enableEdgeToEdge(statusBarStyle = SystemBarStyle.dark(android.graphics.Color.TRANSPARENT))
         searchBinding = ActivitySearchBinding.inflate(layoutInflater)
         setContentView(searchBinding.root)
 
 //first 4 card view setup
-        carditems.add(Carditems("Muisc", R.color.pink, R.drawable.singer))
+        carditems.add(Carditems("Music", R.color.pink, R.drawable.singer))
         carditems.add(Carditems("Podcasts", R.color.Darkgreen, R.drawable.science))
         carditems.add(Carditems("Live Events", R.color.violet, R.drawable.singere_male))
         carditems.add(Carditems("Home of\nI-Pop", R.color.Dblue, R.drawable.green_symbol))
@@ -199,14 +200,14 @@ searchBinding.camera.setOnClickListener {
     private fun setupcardItems( ) {
 
         carditemsTwo.add(Carditems("Made\nFor You", R.color.PURPLE, R.drawable.singer))
-        carditemsTwo.add(Carditems("Upcom-\ning Rel..", R.color.Darkgreen, R.drawable.green_symbol))
-        carditemsTwo.add(Carditems("Rain&\nMono..", R.color.Darkgreen, R.drawable.women_dancing))
-        carditemsTwo.add(Carditems(" New\nReleases", R.color.lGREEN, R.drawable.singere_male))
+        carditemsTwo.add(Carditems("Upcoming\nreleases", R.color.Darkgreen, R.drawable.green_symbol))
+        carditemsTwo.add(Carditems("Rain &\nMonsoon", R.color.Darkgreen, R.drawable.women_dancing))
+        carditemsTwo.add(Carditems("New\nReleases", R.color.lGREEN, R.drawable.singere_male))
 
         carditemsTwo.add(Carditems("Hindi", R.color.pink, R.drawable.img_2))
         carditemsTwo.add(Carditems("Telugu", R.color.ORANGE, R.drawable.pushpa))
         carditemsTwo.add(Carditems("Punjabi", R.color.PUNJABIPURPLE, R.drawable.img_2))
-        carditemsTwo.add(Carditems("charts", R.color.PURPLE, R.drawable.women_dancing))
+        carditemsTwo.add(Carditems("Charts", R.color.PURPLE, R.drawable.women_dancing))
 
         carditemsTwo.add(Carditems("Podcast\nCharts", R.color.Dblue, R.drawable.f_one))
         carditemsTwo.add(Carditems("Podcast\nNew R..", R.color.PURPLE, R.drawable.fafa))
@@ -219,7 +220,7 @@ searchBinding.camera.setOnClickListener {
         carditemsTwo.add(Carditems("Business", R.color.ASH, R.drawable.party))
 
 
-        carditemsTwo.add(Carditems("Malaya\nlam", R.color.LBLUE, R.drawable.fafa))
+        carditemsTwo.add(Carditems("Malayalam", R.color.LBLUE, R.drawable.fafa))
         carditemsTwo.add(Carditems("Summer", R.color.lGREEN, R.drawable.ice_cream))
         carditemsTwo.add(Carditems("R&B", R.color.BROWN, R.drawable.f_one))
         carditemsTwo.add(Carditems("Focus", R.color.SANDEL, R.drawable.orange_sky))

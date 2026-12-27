@@ -37,7 +37,7 @@ class SongSelectionAdapter(var context: Context, var musicList: ArrayList<Music>
     ) {
 
         holder.Sbinding.songName.text = musicList[position].title // Set song title
-        holder.Sbinding.songDetails.text = musicList[position].singer // Placeholder
+        holder.Sbinding.songDetails.text = musicList[position].artistLabel // Placeholder
         holder.Sbinding.duration.text =
             musicList[position].formatDuration(musicList[position].duration)
 
@@ -46,21 +46,23 @@ class SongSelectionAdapter(var context: Context, var musicList: ArrayList<Music>
                 .imageuri
         ).apply(
             RequestOptions()
-                .placeholder(R.drawable.musical_icon)
+                .placeholder(musicList[position].fallbackCover)
         )
-            .circleCrop()
+            .centerCrop()
             .into(holder.Sbinding.albumArt)
 
-        //click on the cardview to make the music-player activity
+        val track = musicList[position]
+        val playlist = musicPlaylitObj.ref[SinglePlaylistDetails.curentplayListPos].playlist
+        fun showSelection(selected: Boolean) {
+            holder.Sbinding.mainLL.setBackgroundResource(
+                if (selected) R.color.selected_track else android.R.color.transparent
+            )
+            holder.Sbinding.card.isSelected = selected
+        }
+        showSelection(playlist.any { it.id == track.id })
         holder.Sbinding.card.setOnClickListener {
-
-            if (addSong(musicList[position])) {
-                holder.Sbinding.mainLL.setBackgroundColor(Color.parseColor("#00FF00"));
-            } else {
-                holder.Sbinding.mainLL.setBackgroundColor(Color.parseColor("#121212"))
-            }
+            showSelection(addSong(track))
             funSavePlaylist()
-            Toast.makeText(context, "Selection adaptyer clicked", Toast.LENGTH_SHORT).show()
         }
     }
 

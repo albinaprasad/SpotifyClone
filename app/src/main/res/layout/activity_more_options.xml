@@ -21,8 +21,8 @@
             android:id="@+id/headerLL"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginLeft="20dp"
-            android:layout_marginTop="40dp"
+            android:layout_marginStart="20dp"
+            android:layout_marginTop="22dp"
             android:background="@color/moBlack"
             android:orientation="horizontal"
             app:layout_constraintBottom_toBottomOf="parent"
@@ -35,7 +35,7 @@
                 android:layout_height="80dp"
                 android:scaleType="centerCrop"
                 android:src="@drawable/img_1"
-                app:shapeAppearanceOverlay="@style/corner_radius">
+                app:shapeAppearanceOverlay="@style/AlbumCorners">
 
             </com.google.android.material.imageview.ShapeableImageView>
 
@@ -51,14 +51,15 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:padding="12dp"
+                    android:gravity="center_vertical"
                     android:ellipsize="marquee"
                     android:singleLine="true"
                     android:marqueeRepeatLimit="marquee_forever"
                     android:scrollHorizontally="true"
                     android:focusable="true"
                     android:focusableInTouchMode="true"
-                    android:text="ALBUM NAME"
+                    android:textSize="17sp"
+                    android:textStyle="bold"
                     android:textColor="@color/white">
 
                 </TextView>
@@ -68,15 +69,15 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:padding="12dp"
+                    android:gravity="center_vertical"
                     android:ellipsize="marquee"
                     android:singleLine="true"
                     android:marqueeRepeatLimit="marquee_forever"
                     android:scrollHorizontally="true"
                     android:focusable="true"
                     android:focusableInTouchMode="true"
-                    android:text="Artist NAME"
-                    android:textColor="@color/white">
+                    android:textSize="14sp"
+                    android:textColor="@color/subdued">
 
                 </TextView>
             </LinearLayout>
@@ -97,20 +98,22 @@
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="34dp"
+                android:layout_marginTop="16dp"
                 android:orientation="vertical">
 
                 <com.google.android.material.button.MaterialButton
+                style="@style/SheetAction"
                     android:id="@+id/favMO"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:backgroundTint="@color/moBlack"
                     android:gravity="start|center"
-                    android:text="Add To Liked Songs"
+                    android:text="Add to Liked Songs"
                     app:icon="@drawable/favourite"
-                    app:iconSize="32dp" />
+                    app:iconSize="24dp" />
 
                 <com.google.android.material.button.MaterialButton
+                style="@style/SheetAction"
                     android:id="@+id/AddPlaylistMO"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
@@ -118,9 +121,10 @@
                     android:gravity="start|center"
                     android:text="Add to playlist"
                     app:icon="@drawable/add_profile"
-                    app:iconSize="32dp" />
+                    app:iconSize="24dp" />
 
                 <com.google.android.material.button.MaterialButton
+                style="@style/SheetAction"
                     android:id="@+id/EqualiserMO"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
@@ -128,19 +132,21 @@
                     android:gravity="start|center"
                     android:text="Equaliser"
                     app:icon="@drawable/equaliser"
-                    app:iconSize="32dp" />
+                    app:iconSize="24dp" />
 
                 <com.google.android.material.button.MaterialButton
+                style="@style/SheetAction"
                     android:id="@+id/closeMO"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:backgroundTint="@color/moBlack"
                     android:gravity="start|center"
-                    android:text="Hide in this  album"
+                    android:text="Hide in this album"
                     app:icon="@drawable/close"
-                    app:iconSize="32dp" />
+                    app:iconSize="24dp" />
 
                 <com.google.android.material.button.MaterialButton
+                style="@style/SheetAction"
                     android:id="@+id/diamondMO"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
@@ -148,9 +154,10 @@
                     android:gravity="start|center"
                     android:text="Listen to music ad-free"
                     app:icon="@drawable/diamond"
-                    app:iconSize="32dp" />
+                    app:iconSize="24dp" />
 
                 <com.google.android.material.button.MaterialButton
+                style="@style/SheetAction"
                     android:id="@+id/gotoAlbumMO"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
@@ -158,9 +165,10 @@
                     android:gravity="start|center"
                     android:text="Go to album"
                     app:icon="@drawable/go_to_album"
-                    app:iconSize="32dp" />
+                    app:iconSize="24dp" />
 
                 <com.google.android.material.button.MaterialButton
+                style="@style/SheetAction"
                     android:id="@+id/artistMO"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
@@ -168,9 +176,10 @@
                     android:gravity="start|center"
                     android:text="Go to artist"
                     app:icon="@drawable/artist"
-                    app:iconSize="32dp" />
+                    app:iconSize="24dp" />
 
                 <com.google.android.material.button.MaterialButton
+                style="@style/SheetAction"
                     android:id="@+id/songRadioMO"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
@@ -178,9 +187,10 @@
                     android:gravity="start|center"
                     android:text="Go to song radio"
                     app:icon="@drawable/song_radio"
-                    app:iconSize="32dp" />
+                    app:iconSize="24dp" />
 
                 <com.google.android.material.button.MaterialButton
+                style="@style/SheetAction"
                     android:id="@+id/songCreditsMO"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -188,7 +198,7 @@
                     android:gravity="start|center"
                     android:text="View song credits"
                     app:icon="@drawable/song_credits"
-                    app:iconSize="35dp" />
+                    app:iconSize="24dp" />
 
             </LinearLayout>
 

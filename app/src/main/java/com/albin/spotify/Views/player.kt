@@ -23,6 +23,7 @@ import android.view.MotionEvent
 import android.widget.Button
 import android.widget.SeekBar
 import android.widget.Toast
+import androidx.activity.SystemBarStyle
 import androidx.activity.enableEdgeToEdge
 import androidx.annotation.RequiresApi
 import androidx.appcompat.app.AppCompatActivity
@@ -63,7 +64,7 @@ class player : AppCompatActivity(), ServiceConnection, MediaPlayer.OnCompletionL
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
+        enableEdgeToEdge(statusBarStyle = SystemBarStyle.dark(android.graphics.Color.TRANSPARENT))
         playerBinding = ActivityPlayerBinding.inflate(layoutInflater)
         setContentView(playerBinding.root)
 
@@ -71,80 +72,70 @@ class player : AppCompatActivity(), ServiceConnection, MediaPlayer.OnCompletionL
         val greenColor = ContextCompat.getColor(this, R.color.green)
 
 
-        // starting the music service
-
-        if (intent.action == "mainIntent") {
-            PlayermusicList.clear()
-            PlayermusicList.addAll(MainActivity.musicList)
-            position = intent.getIntExtra("index", 0)
-            val serviceintent = Intent(this, musicService::class.java)
-            bindService(serviceintent, this, BIND_AUTO_CREATE)
-            startService(serviceintent)
-            Log.d("position", position.toString())
-        }
-
-
-        if (intent.action == "FavAdapter") {
-            val serviceintent = Intent(this, musicService::class.java)
-            bindService(intent, this, BIND_AUTO_CREATE)
-            startService(serviceintent)
-            Toast.makeText(this@player, "player clicked", Toast.LENGTH_SHORT).show()
-            PlayermusicList.clear()
-            PlayermusicList.addAll(Favourites.FavMusicList)
-            //setMediaPlayer()
-        }
-
-        if (intent.action == "PLAYLIST") {
-            val serviceintent = Intent(this, musicService::class.java)
-            bindService(intent, this, BIND_AUTO_CREATE)
-            startService(serviceintent)
-
-            var pos = intent.getIntExtra("playlistIndex", 0)
-            position = intent.getIntExtra("index", 0)
-
-            Toast.makeText(this@player, "player clicked", Toast.LENGTH_SHORT).show()
-            PlayermusicList.clear()
-            PlayermusicList.addAll(createPlaylist.musicPlaylitObj.ref[pos].playlist)
-        }
-
-        if (intent.action == "RECENTSACTIVITY"){
-
-
-            PlayermusicList.clear()
-            val playlistType = intent.getStringExtra("sectionName")
-            val clickedIndex = intent.getIntExtra("clickedIndex", 0)
-
-            position = clickedIndex
-
-            when(playlistType){
-
-                Recents.JUMP -> {
-                    PlayermusicList.addAll(Recents.jumpBackIn)
-                }
-                Recents.RECENTS->{
-                    PlayermusicList.addAll(Recents.recents)
-                }
-                Recents.CHILL->{
-                    PlayermusicList.addAll(Recents.chill)
-                }
-                Recents.MOREOF->{
-                    PlayermusicList.addAll(Recents.moreOfWhat)
-                }
-                Recents.RECOMENDED->PlayermusicList.addAll(Recents.recomendedForToday)
-                Recents.NEWRELEASE->PlayermusicList.addAll(Recents.newRelease)
-
-                else->
-                {
-                    Toast.makeText(applicationContext,"there is soome error in the recents Activity",Toast.LENGTH_SHORT).show()
-                }
-
+        // Retain the active queue and track when Android recreates the player on rotation.
+        if (savedInstanceState == null || PlayermusicList.isEmpty() || musicservice?.mediaPlayer == null) {
+            val previousTrack = PlayermusicList.getOrNull(position)?.id
+            if (intent.action == "mainIntent") {
+                PlayermusicList.clear()
+                PlayermusicList.addAll(MainActivity.musicList)
+                position = intent.getIntExtra("index", 0)
+                Log.d("position", position.toString())
             }
 
-            val serviceintent = Intent(this, musicService::class.java)
-            bindService(intent, this, BIND_AUTO_CREATE)
-            startService(serviceintent)
-        }
 
+            if (intent.action == "FavAdapter") {
+                PlayermusicList.clear()
+                PlayermusicList.addAll(Favourites.FavMusicList)
+                position = intent.getIntExtra("index", 0)
+            }
+
+            if (intent.action == "PLAYLIST") {
+
+                var pos = intent.getIntExtra("playlistIndex", 0)
+                position = intent.getIntExtra("index", 0)
+
+                PlayermusicList.clear()
+                PlayermusicList.addAll(createPlaylist.musicPlaylitObj.ref[pos].playlist)
+            }
+
+            if (intent.action == "RECENTSACTIVITY"){
+
+
+                PlayermusicList.clear()
+                val playlistType = intent.getStringExtra("sectionName")
+                val clickedIndex = intent.getIntExtra("clickedIndex", 0)
+
+                position = clickedIndex
+
+                when(playlistType){
+
+                    Recents.JUMP -> {
+                        PlayermusicList.addAll(Recents.jumpBackIn)
+                    }
+                    Recents.RECENTS->{
+                        PlayermusicList.addAll(Recents.recents)
+                    }
+                    Recents.CHILL->{
+                        PlayermusicList.addAll(Recents.chill)
+                    }
+                    Recents.MOREOF->{
+                        PlayermusicList.addAll(Recents.moreOfWhat)
+                    }
+                    Recents.RECOMENDED->PlayermusicList.addAll(Recents.recomendedForToday)
+                    Recents.NEWRELEASE->PlayermusicList.addAll(Recents.newRelease)
+
+                    else->
+                    {
+                        Toast.makeText(applicationContext,"there is soome error in the recents Activity",Toast.LENGTH_SHORT).show()
+                    }
+
+                }
+            }
+            // Two different queues can both start at position zero.
+            if (previousTrack != PlayermusicList.getOrNull(position)?.id) {
+                musicservice?.currentSongPos = -1
+            }
+        }
 
         val serviceintent = Intent(this, musicService::class.java)
         bindService(serviceintent, this, BIND_AUTO_CREATE)
@@ -361,10 +352,12 @@ class player : AppCompatActivity(), ServiceConnection, MediaPlayer.OnCompletionL
     fun setLayout() {
 
         Glide.with(this).load(PlayermusicList[position].imageuri)
-            .apply(RequestOptions.placeholderOf(R.drawable.musical_icon))
+            .apply(RequestOptions.placeholderOf(PlayermusicList[position].fallbackCover))
             .centerCrop().into(playerBinding.shapeableImageView)
 
-        playerBinding.appCompatTextView.text = PlayermusicList[position].title.toString()
+        playerBinding.appCompatTextView.text = PlayermusicList[position].title
+
+        playerBinding.playerArtist.text = PlayermusicList[position].artistLabel
         playerBinding.appCompatTextView.setSelected(true)
 
     }
@@ -452,20 +445,22 @@ class player : AppCompatActivity(), ServiceConnection, MediaPlayer.OnCompletionL
             "Update_the_UI" -> {
                 var index: Int = uiintent.getIntExtra("position", 0)
                 Glide.with(this).load(PlayermusicList[index].imageuri)
-                    .apply(RequestOptions.placeholderOf(R.drawable.musical_icon))
+                    .apply(RequestOptions.placeholderOf(PlayermusicList[index].fallbackCover))
                     .centerCrop().into(playerBinding.shapeableImageView)
                 playerBinding.Pausebtn.setIconResource(R.drawable.pause)
-                playerBinding.appCompatTextView.text = PlayermusicList[index].title.toString()
+                playerBinding.appCompatTextView.text = PlayermusicList[index].title
+                playerBinding.playerArtist.text = PlayermusicList[index].artistLabel
 
             }
 
             "previous_ui_update" -> {
                 var index: Int = uiintent.getIntExtra("previous", 0)
                 Glide.with(this).load(PlayermusicList[index].imageuri)
-                    .apply(RequestOptions.placeholderOf(R.drawable.musical_icon))
+                    .apply(RequestOptions.placeholderOf(PlayermusicList[index].fallbackCover))
                     .centerCrop().into(playerBinding.shapeableImageView)
                 playerBinding.Pausebtn.setIconResource(R.drawable.pause)
-                playerBinding.appCompatTextView.text = PlayermusicList[index].title.toString()
+                playerBinding.appCompatTextView.text = PlayermusicList[index].title
+                playerBinding.playerArtist.text = PlayermusicList[index].artistLabel
             }
 
 
@@ -490,7 +485,3 @@ class player : AppCompatActivity(), ServiceConnection, MediaPlayer.OnCompletionL
 
 
 }
-
-
-
-

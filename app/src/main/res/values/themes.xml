@@ -1,10 +1,15 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <!-- Base application theme. -->
-    <style name="Base.Theme.SPOTIFY" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your light theme here. -->
-        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+    <style name="Base.Theme.SPOTIFY" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">@color/green</item>
+        <item name="colorOnPrimary">@color/black</item>
+        <item name="colorPrimaryDark">@color/SpBlack</item>
+        <item name="colorSecondary">@color/green</item>
+        <item name="colorSurface">@color/moBlack</item>
+        <item name="android:windowBackground">@color/SpBlack</item>
+        <item name="android:colorBackground">@color/SpBlack</item>
     </style>
-    <style name="AppTheme.Translucent" parent="Theme.Material3.DayNight.NoActionBar">
+    <style name="AppTheme.Translucent" parent="Base.Theme.SPOTIFY">
         <item name="android:windowBackground">@android:color/transparent</item>
         <item name="android:windowIsTranslucent">true</item>
         <item name="android:windowNoTitle">true</item>

@@ -119,15 +119,15 @@ class MoreOPtions : AppCompatActivity() {
 
     private fun setImageAndTitle() {
 
-        songList = MainActivity.musicList
+        songList = player.PlayermusicList
 
 
         var position = intent.getIntExtra("position", 0)
-        var artist: String = songList[position].singer
+        var artist: String = songList[position].artistLabel
         var songName: String = songList[position].title
 
         Glide.with(this).load(songList[position].imageuri)
-            .apply(RequestOptions.placeholderOf(R.drawable.musical_icon))
+            .apply(RequestOptions.placeholderOf(songList[position].fallbackCover))
             .centerCrop().into(moreOptionsBinding.albumArtMO)
 
         moreOptionsBinding.albumNameMO.text = songName

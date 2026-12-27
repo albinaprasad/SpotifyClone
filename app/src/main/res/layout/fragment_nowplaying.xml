@@ -19,7 +19,8 @@
         android:layout_height="48dp"
         android:scaleType="centerCrop"
         app:srcCompat="@drawable/musical_icon"
-        android:layout_marginEnd="8dp" />
+        android:layout_marginEnd="10dp"
+        app:shapeAppearanceOverlay="@style/corner_radius_small" />
 
     <!-- Song and Artist Text -->
     <LinearLayout
@@ -47,6 +48,7 @@
             android:id="@+id/artistFrag"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:alpha="0.82"
             android:text="Artist Name"
             android:textColor="@color/white"
             android:textSize="12sp"
@@ -63,19 +65,23 @@
         android:layout_width="48dp"
         android:layout_height="48dp"
         android:background="?attr/selectableItemBackgroundBorderless"
-        android:scaleType="centerInside"
+        android:scaleType="fitCenter"
+        android:padding="11dp"
+        android:contentDescription="Devices"
         app:srcCompat="@drawable/devices"
         app:tint="@color/white"
-        android:layout_marginStart="8dp" />
+        android:layout_marginStart="0dp" />
 
     <ImageButton
         android:id="@+id/miniPlayerPlayPause"
         android:layout_width="48dp"
         android:layout_height="48dp"
         android:background="?attr/selectableItemBackgroundBorderless"
-        android:scaleType="centerInside"
+        android:scaleType="fitCenter"
+        android:padding="11dp"
+        android:contentDescription="Play or pause"
         app:srcCompat="@drawable/miniplayer_pause"
         app:tint="@color/white"
-        android:layout_marginStart="8dp" />
+        android:layout_marginStart="0dp" />
 
 </LinearLayout>

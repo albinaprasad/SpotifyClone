@@ -3,45 +3,59 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
-    android:background="@color/moBlack"
+    android:fitsSystemWindows="true"
+    android:background="@drawable/liked_wash"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     tools:context=".Views.Favourites">
 
-    <!-- Header -->
+        <TextView
+            android:id="@+id/emptyLiked"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="24dp"
+            android:text="@string/liked_empty"
+            android:textColor="@color/subdued"
+            android:gravity="center"
+            android:visibility="gone"
+            app:layout_constraintTop_toTopOf="@id/recyclerViewF"
+            app:layout_constraintBottom_toBottomOf="@id/recyclerViewF" />
+
     <LinearLayout
-        android:layout_marginTop="20dp"
+        android:layout_marginTop="4dp"
         android:id="@+id/headerLayout"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:background="@color/moBlack"
+        android:background="@android:color/transparent"
         android:backgroundTint="@null"
-        android:elevation="4dp"
+        android:elevation="0dp"
         android:orientation="horizontal"
-        android:paddingTop="16dp"
-        android:paddingBottom="16dp"
+        android:gravity="center_vertical"
+        android:paddingBottom="6dp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent">
 
         <ImageButton
-            android:layout_width="0dp"
-            android:background="@color/moBlack"
+            android:layout_width="48dp"
+            android:background="@android:color/transparent"
             android:id="@+id/sortBtn"
-            android:layout_height="match_parent"
-            android:layout_weight="0.4"
-            android:scaleX="0.7"
-            android:scaleY="0.7">
+            android:contentDescription="Back"
+            android:src="@drawable/back_button"
+            android:layout_height="48dp"
+            android:padding="12dp"
+            android:scaleType="fitCenter"
+            app:tint="@color/white">
 
         </ImageButton>
 
         <TextView
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:background="@color/moBlack"
-            android:text="Favourites"
+            android:background="@android:color/transparent"
+            android:text="@string/liked_songs"
             android:layout_weight="3"
-            android:textAlignment="center"
+            android:layout_gravity="center_vertical"
             android:textColor="#FFFFFF"
             android:textSize="24sp"
             android:textStyle="bold"
@@ -49,26 +63,31 @@
 
 
         <ImageButton
-            android:layout_width="0dp"
-            android:background="@color/moBlack"
+            android:layout_width="48dp"
+            android:background="@android:color/transparent"
             android:id="@+id/layoutChangeBtn"
-            android:src="@drawable/grid_view"
-            android:layout_height="match_parent"
-            android:layout_weight="0.4"
+            android:src="@drawable/list_view"
+            android:layout_height="48dp"
+            android:padding="12dp"
+            android:scaleType="fitCenter"
+            app:tint="@color/white"
             >
 
         </ImageButton>
     </LinearLayout>
 
     <androidx.recyclerview.widget.RecyclerView
+        android:clipToPadding="false"
+        android:paddingBottom="94dp"
         android:layout_marginTop="5dp"
-        android:padding="5dp"
+        android:paddingTop="5dp"
         android:id="@+id/recyclerViewF"
-        android:background="@color/moBlack"
+        android:background="@android:color/transparent"
         android:scrollbarStyle="outsideOverlay"
         android:scrollbarThumbVertical="@drawable/custom_scrollbar"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_height="0dp"
+        app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
 
@@ -77,15 +96,17 @@
     </androidx.recyclerview.widget.RecyclerView>
 
     <com.google.android.material.floatingactionbutton.FloatingActionButton
-        android:layout_width="80dp"
-        android:layout_height="60dp"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
         android:src="@drawable/shuffle_icon"
         android:scaleType="fitXY"
         app:maxImageSize="28dp"
         android:id="@+id/shuffleBtn"
-        android:backgroundTint="@color/green"
-        android:layout_marginEnd="32dp"
-        android:layout_marginBottom="48dp"
+        app:tint="@color/black"
+        app:backgroundTint="@color/green"
+        android:contentDescription="Shuffle"
+        android:layout_marginEnd="20dp"
+        android:layout_marginBottom="20dp"
         android:foregroundGravity="bottom"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
