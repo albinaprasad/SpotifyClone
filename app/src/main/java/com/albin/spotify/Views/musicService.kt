@@ -1,6 +1,8 @@
 package com.albin.spotify.Views
 
+import android.Manifest
 import android.annotation.SuppressLint
+import android.content.pm.PackageManager
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.PendingIntent
@@ -36,8 +38,6 @@ import com.albin.spotify.Views.player
 import com.albin.spotify.Views.player.Companion.musicservice
 import com.albin.spotify.Views.player.Companion.playerBinding
 import kotlinx.coroutines.Runnable
-import java.util.concurrent.ExecutorService
-import java.util.concurrent.Executors
 import kotlin.invoke
 
 
@@ -58,9 +58,8 @@ class musicService : Service() {
 
     lateinit var runnable: Runnable
     lateinit var mediasession: MediaSessionCompat
-    lateinit var telephonyManager: TelephonyManager
     private var wasPlayingBeforeCall: Boolean = false
-    private var callCallback: CallStateCallback? = null
+    private var stopCallMonitoring: (() -> Unit)? = null
 
     val mybinder = Mybinder()
 
@@ -75,25 +74,43 @@ class musicService : Service() {
         }
     }
 
-    //telephony manager setup
-    @RequiresApi(Build.VERSION_CODES.S)
     override fun onCreate() {
         super.onCreate()
-        telephonyManager = getSystemService(Context.TELEPHONY_SERVICE) as TelephonyManager
-        callCallback = CallStateCallback(this)
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
-            telephonyManager.registerTelephonyCallback(
-                Executors.newSingleThreadExecutor(),
-                callCallback!!
-            )
-        } else {
-            telephonyManager.listen(object : android.telephony.PhoneStateListener() {
-                override fun onCallStateChanged(state: Int, phoneNumber: String?) {
-                    handleCallState(state)
+        // Call interruption handling is optional. Local playback only needs audio access.
+        if (checkSelfPermission(Manifest.permission.READ_PHONE_STATE) != PackageManager.PERMISSION_GRANTED) return
+        if (!packageManager.hasSystemFeature(PackageManager.FEATURE_TELEPHONY)) return
+        val phone = getSystemService(TelephonyManager::class.java) ?: return
+        try {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                val callback = CallStateCallback(this)
+                phone.registerTelephonyCallback(mainExecutor, callback)
+                stopCallMonitoring = { phone.unregisterTelephonyCallback(callback) }
+            } else {
+                val listener = object : PhoneStateListener() {
+                    override fun onCallStateChanged(state: Int, phoneNumber: String?) {
+                        handleCallState(state)
+                    }
                 }
-            }, PhoneStateListener.LISTEN_CALL_STATE)
+                phone.listen(listener, PhoneStateListener.LISTEN_CALL_STATE)
+                stopCallMonitoring = { phone.listen(listener, PhoneStateListener.LISTEN_NONE) }
+            }
+        } catch (e: SecurityException) {
+            // Android can revoke access between the permission check and registration.
+            Log.w("MusicService", "Phone access unavailable; continuing playback", e)
+        } catch (e: UnsupportedOperationException) {
+            Log.w("MusicService", "Call monitoring is not supported on this device", e)
         }
+    }
 
+    override fun onDestroy() {
+        try {
+            stopCallMonitoring?.invoke()
+        } catch (e: SecurityException) {
+            Log.w("MusicService", "Phone access revoked before listener cleanup", e)
+        } finally {
+            stopCallMonitoring = null
+            super.onDestroy()
+        }
     }
 
     @SuppressLint("ForegroundServiceType")
@@ -245,5 +262,3 @@ class musicService : Service() {
 
     }
 }
-
-

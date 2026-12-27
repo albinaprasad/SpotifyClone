@@ -27,7 +27,7 @@ android {
         create("preview") {
             initWith(getByName("debug"))
             applicationIdSuffix = ".preview"
-            versionNameSuffix = "-preview"
+            versionNameSuffix = "-preview.2"
             isDebuggable = false
             signingConfig = signingConfigs.getByName("debug")
             matchingFallbacks += "debug"
