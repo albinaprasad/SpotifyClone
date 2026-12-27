@@ -5,6 +5,7 @@ import android.os.Bundle
 import android.util.Log
 import com.google.gson.GsonBuilder
 import android.widget.Toast
+import androidx.activity.SystemBarStyle
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
@@ -31,16 +32,19 @@ class Favourites : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
+        enableEdgeToEdge(statusBarStyle = SystemBarStyle.dark(android.graphics.Color.TRANSPARENT))
 
         favBinding = ActivityFavouritesBinding.inflate(layoutInflater)
         setContentView(favBinding.root)
 
-        favBinding.recyclerViewF.layoutManager = GridLayoutManager(this@Favourites, 4)
+        isGrid = true
+        favBinding.recyclerViewF.layoutManager = GridLayoutManager(this@Favourites, 3)
 
         adapter = FavouriteAdapter(this@Favourites, FavMusicList)
 
         favBinding.recyclerViewF.adapter = adapter
+        favBinding.sortBtn.setOnClickListener { finish() }
+        favBinding.emptyLiked.visibility = if (adapter.itemCount == 0) android.view.View.VISIBLE else android.view.View.GONE
 
 
         //grid and list layout setup
@@ -50,12 +54,12 @@ class Favourites : AppCompatActivity() {
             if (isGrid) {
                 isGrid = false
                 favBinding.recyclerViewF.layoutManager = LinearLayoutManager(this)
-                favBinding.layoutChangeBtn.setImageResource(R.drawable.list_view)
+                favBinding.layoutChangeBtn.setImageResource(R.drawable.grid_view)
 
             } else {
                 isGrid = true
-                favBinding.recyclerViewF.layoutManager = GridLayoutManager(this@Favourites, 4)
-                favBinding.layoutChangeBtn.setImageResource(R.drawable.grid_view)
+                favBinding.recyclerViewF.layoutManager = GridLayoutManager(this@Favourites, 3)
+                favBinding.layoutChangeBtn.setImageResource(R.drawable.list_view)
             }
 
         }

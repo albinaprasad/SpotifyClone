@@ -1,0 +1,15 @@
+<resources>
+
+    <style name="PlayerArtwork">
+        <item name="android:layout_margin">10dp</item>
+        <item name="layout_constraintEnd_toStartOf">@id/playerControls</item>
+        <item name="layout_constraintBottom_toBottomOf">parent</item>
+    </style>
+    <style name="PlayerControls">
+        <item name="android:layout_marginStart">0dp</item>
+        <item name="android:layout_marginEnd">24dp</item>
+        <item name="android:layout_marginBottom">0dp</item>
+        <item name="layout_constraintWidth_percent">0.54</item>
+        <item name="layout_constraintTop_toBottomOf">@id/linearLayout</item>
+    </style>
+</resources>

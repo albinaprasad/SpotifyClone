@@ -3,6 +3,7 @@ package com.albin.spotify.Views
 import android.content.Intent
 import android.content.SharedPreferences
 import android.os.Bundle
+import androidx.activity.SystemBarStyle
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
@@ -49,9 +50,10 @@ class SinglePlaylistDetails : AppCompatActivity() {
 
 
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
+        enableEdgeToEdge(statusBarStyle = SystemBarStyle.dark(android.graphics.Color.TRANSPARENT))
         binding = ActivitySinglePlaylistDetailsBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        binding.sortBtn.setOnClickListener { onBackPressed() }
 
         //check the music data exits
         createPlaylist.musicPlaylitObj.ref[curentplayListPos].playlist = checkMusicExists(
@@ -100,16 +102,16 @@ class SinglePlaylistDetails : AppCompatActivity() {
         super.onResume()
         binding.playlistNameText.text =
             createPlaylist.musicPlaylitObj.ref[curentplayListPos].playlistname
-        binding.totalSongsText.text = "Total Songs:" + (adapter.itemCount).toString()
+        binding.totalSongsText.text = resources.getQuantityString(R.plurals.song_count, adapter.itemCount, adapter.itemCount)
 
         if (adapter.itemCount > 0) {
             Glide.with(this).load(
                 createPlaylist.musicPlaylitObj.ref[curentplayListPos].playlist[0].imageuri
             ).apply(
                 RequestOptions()
-                    .placeholder(R.drawable.musical_icon)
+                    .placeholder(createPlaylist.musicPlaylitObj.ref[curentplayListPos].playlist[0].fallbackCover)
             )
-                .circleCrop()
+                .centerCrop()
                 .into(binding.playlistImage)
 
             binding.shuffleBtn.isVisible = true

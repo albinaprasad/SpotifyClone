@@ -30,7 +30,7 @@ class MusicAdapter(
         position: Int
     ) {
         holder.musicBinding.songName.text = musicList[position].title // Set song title
-        holder.musicBinding.songDetails.text = musicList[position].singer // Placeholder
+        holder.musicBinding.songDetails.text = musicList[position].artistLabel // Placeholder
         holder.musicBinding.duration.text =
             musicList[position].formatDuration(musicList[position].duration)
 
@@ -39,9 +39,9 @@ class MusicAdapter(
                 .imageuri
         ).apply(
             RequestOptions()
-                .placeholder(R.drawable.musical_icon)
+                .placeholder(musicList[position].fallbackCover)
         )
-            .circleCrop()
+            .centerCrop()
             .into(holder.musicBinding.albumArt)
 
         //click on the cardview to make the music-player activity
@@ -51,7 +51,7 @@ class MusicAdapter(
                 plalist -> {
                     val plaintent = Intent(context, player::class.java)
                     plaintent.putExtra("playlistIndex", SinglePlaylistDetails.curentplayListPos)
-                    plaintent.putExtra("index", player.Companion.position)
+                    plaintent.putExtra("index", position)
                     plaintent.setAction("PLAYLIST")
 
                     context.startActivity(plaintent)

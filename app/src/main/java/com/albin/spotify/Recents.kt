@@ -2,6 +2,7 @@ package com.albin.spotify
 
 import android.R.attr.nestedScrollingEnabled
 import android.os.Bundle
+import androidx.activity.SystemBarStyle
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
@@ -33,7 +34,7 @@ class Recents : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
+        enableEdgeToEdge(statusBarStyle = SystemBarStyle.dark(android.graphics.Color.TRANSPARENT))
 
         Rbinding = ActivityRecentsBinding.inflate(layoutInflater)
         setContentView(Rbinding.root)

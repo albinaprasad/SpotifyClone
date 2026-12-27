@@ -1,192 +1,167 @@
-<?xml version="1.0" encoding="utf-8"?>
-<androidx.drawerlayout.widget.DrawerLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.drawerlayout.widget.DrawerLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/drawerlayout"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:fitsSystemWindows="true"
-    tools:openDrawer="">
+    android:background="@color/SpBlack">
 
-    <!-- Main Content -->
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/main"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:background="#121212">
+        android:background="@drawable/library_wash">
 
-        <!-- Header with Menu Button -->
         <LinearLayout
             android:id="@+id/headerLayout"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:background="#1A1A1A"
-            android:elevation="4dp"
-            android:orientation="horizontal"
-            android:paddingTop="16dp"
-            android:paddingBottom="16dp"
-            android:paddingStart="16dp"
-            android:paddingEnd="16dp"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent">
-
-            <!-- Menu Button -->
-            <ImageButton
-                android:id="@+id/navButton"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_gravity="center_vertical"
-                android:background="?android:attr/selectableItemBackgroundBorderless"
-                android:contentDescription="Open Navigation Menu"
-                android:padding="8dp"
-                android:src="@drawable/nav"
-                app:tint="#FFFFFF" />
-
-            <ImageButton
-                android:id="@+id/searchBtn"
-                android:layout_marginStart="4dp"
-                android:layout_width="wrap_content"
-                android:scaleType="fitXY"
-                android:scaleX="0.8"
-                android:scaleY="0.8"
-                android:layout_height="wrap_content"
-                android:layout_gravity="center_vertical"
-                android:background="?android:attr/selectableItemBackgroundBorderless"
-                android:contentDescription="Open Navigation Menu"
-                android:padding="8dp"
-                android:src="@drawable/home_lens"
-                app:tint="#FFFFFF" />
-
-            <!-- Title -->
-            <TextView
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:background="@null"
-                android:text="Spotify"
-                android:textAlignment="center"
-                android:textColor="#FFFFFF"
-                android:textSize="24sp"
-                android:textStyle="bold"
-                android:fontFamily="sans-serif-medium" />
-
-            <!-- Placeholder for balance (same width as menu button) -->
-            <View
-                android:layout_width="40dp"
-                android:layout_height="40dp" />
-        </LinearLayout>
-
-        <!-- Button Row -->
-        <LinearLayout
-            android:id="@+id/buttonLayout"
-            android:layout_width="0dp"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginStart="16dp"
             android:layout_marginEnd="16dp"
-            android:layout_marginTop="8dp"
-            android:background="@null"
+            android:layout_marginTop="10dp"
+            android:gravity="center_vertical"
             android:orientation="horizontal"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/headerLayout">
+            app:layout_constraintTop_toTopOf="parent">
 
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/shuffleBtn"
-                android:layout_width="0dp"
+            <ImageButton
+                android:id="@+id/navButton"
+                android:layout_width="48dp"
                 android:layout_height="48dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:src="@drawable/nav"
+                android:contentDescription="Open navigation"
+                android:padding="12dp"
+                android:scaleType="fitCenter"
+                app:tint="@color/white"
+                android:layout_marginStart="-10dp" />
+
+            <TextView
+                style="@style/MusicHeading"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:text="Shuffle"
-                android:textColor="#FFFFFF"
-                app:icon="@drawable/shuffle_icon"
-                app:iconGravity="start"
-                app:iconTint="@color/white"
-                app:backgroundTint="#2C2C2C"
-                app:rippleColor="#1DB954"
-                app:strokeWidth="0dp"
-                android:textSize="13sp"
-                style="@style/Widget.Material3.Button.OutlinedButton" />
+                android:text="@string/your_music" />
+
+            <ImageButton
+                android:id="@+id/searchBtn"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:src="@drawable/home_lens"
+                android:contentDescription="Search"
+                android:padding="12dp"
+                android:scaleType="fitCenter"
+                app:tint="@color/white"
+                android:layout_marginEnd="-10dp" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/buttonLayout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:layout_marginEnd="16dp"
+            android:layout_marginTop="10dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            app:layout_constraintTop_toBottomOf="@id/headerLayout">
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/favBtn"
-                android:layout_width="0dp"
-                android:layout_height="match_parent"
-                android:layout_weight="1"
-                android:text="Favorite"
-                android:textColor="#FFFFFF"
-                app:icon="@drawable/favourite"
-                app:iconGravity="start"
-                app:iconTint="@color/white"
-                app:backgroundTint="#2C2C2C"
-                app:rippleColor="#1DB954"
-                app:strokeWidth="0dp"
-                android:textSize="13sp"
-                style="@style/Widget.Material3.Button.OutlinedButton" />
+                style="@style/MusicAction"
+                android:text="@string/liked_songs"
+                app:icon="@drawable/full_love"
+                app:iconTint="#E1D8FF"
+                app:backgroundTint="#443783" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/PlayListBtn"
-                android:textSize="13sp"
-                android:layout_width="0dp"
-                android:layout_height="48dp"
-                android:layout_weight="1"
-                android:text="Playlist"
-                android:textColor="#FFFFFF"
+                style="@style/MusicAction"
+                android:layout_marginStart="8dp"
+                android:text="@string/playlists_label"
                 app:icon="@drawable/playlist_add"
-                app:iconGravity="start"
-                app:iconTint="@color/white"
-                app:backgroundTint="#2C2C2C"
-                app:rippleColor="#1DB954"
-                app:strokeWidth="0dp"
-                style="@style/Widget.Material3.Button.OutlinedButton" />
+                app:iconTint="#A1F4CB"
+                app:backgroundTint="#245249" />
+
         </LinearLayout>
 
-        <!-- RecyclerView -->
+        <LinearLayout
+            android:id="@+id/tracksHeader"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:layout_marginEnd="16dp"
+            android:layout_marginTop="10dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            app:layout_constraintTop_toBottomOf="@id/buttonLayout">
+
+            <TextView
+                style="@style/MusicHeading"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/on_device"
+                android:textSize="19sp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/shuffleBtn"
+                style="@style/TransportButton"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:contentDescription="Shuffle tracks"
+                app:icon="@drawable/shuffle_icon"
+                app:iconSize="24dp"
+                app:iconTint="@color/black"
+                app:backgroundTint="@color/green" />
+
+        </LinearLayout>
+
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/recyclerView"
-            android:layout_width="0dp"
+            android:layout_width="match_parent"
             android:layout_height="0dp"
-            android:layout_marginStart="8dp"
-            android:layout_marginTop="8dp"
-            android:layout_marginEnd="8dp"
-            android:layout_marginBottom="8dp"
-            android:padding="8dp"
+            android:clipToPadding="false"
+            android:paddingBottom="8dp"
             android:scrollbars="vertical"
-            android:scrollbarStyle="outsideOverlay"
             android:scrollbarThumbVertical="@drawable/custom_scrollbar"
-            tools:listitem="@layout/song_details"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/buttonLayout" />
+            app:layout_constraintTop_toBottomOf="@id/tracksHeader"
+            app:layout_constraintBottom_toTopOf="@id/fragmenetCon" />
 
-
+        <TextView
+            android:id="@+id/emptyLibrary"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="32dp"
+            android:text="@string/library_empty"
+            android:textColor="@color/subdued"
+            android:gravity="center"
+            android:visibility="gone"
+            app:layout_constraintTop_toTopOf="@id/recyclerView"
+            app:layout_constraintBottom_toBottomOf="@id/recyclerView" />
 
         <androidx.fragment.app.FragmentContainerView
             android:id="@+id/fragmenetCon"
-            android:layout_width="match_parent"
-            android:layout_height="50dp"
-            android:foregroundGravity="bottom"
             android:name="com.albin.spotify.Nowplaying"
-            tools:layout="@layout/fragment_nowplaying"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent">
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="8dp"
+            app:layout_constraintBottom_toBottomOf="parent" />
 
-        </androidx.fragment.app.FragmentContainerView>
     </androidx.constraintlayout.widget.ConstraintLayout>
 
-
-    <!-- Navigation Drawer -->
     <com.google.android.material.navigation.NavigationView
         android:id="@+id/navView"
         android:layout_width="wrap_content"
         android:layout_height="match_parent"
         android:layout_gravity="start"
         android:fitsSystemWindows="true"
-        android:background="#1A1A1A"
+        android:background="@color/moBlack"
         app:headerLayout="@layout/nav_header"
         app:menu="@menu/nav_body"
-        app:itemTextColor="#FFFFFF"
-        app:itemIconTint="#FFFFFF" />
+        app:itemTextColor="@color/white"
+        app:itemIconTint="@color/subdued" />
 
 </androidx.drawerlayout.widget.DrawerLayout>

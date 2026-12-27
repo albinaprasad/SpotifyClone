@@ -1,0 +1,17 @@
+<resources>
+    <style name="AlbumCorners">
+        <item name="cornerSize">6dp</item>
+    </style>
+
+    <style name="PlayerArtwork">
+        <item name="android:layout_margin">22dp</item>
+        <item name="layout_constraintEnd_toEndOf">parent</item>
+        <item name="layout_constraintBottom_toTopOf">@id/playerControls</item>
+    </style>
+    <style name="PlayerControls">
+        <item name="android:layout_marginStart">24dp</item>
+        <item name="android:layout_marginEnd">24dp</item>
+        <item name="android:layout_marginBottom">12dp</item>
+        <item name="layout_constraintStart_toStartOf">parent</item>
+    </style>
+</resources>

@@ -5,6 +5,7 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.widget.Toast
+import androidx.activity.SystemBarStyle
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.GravityCompat
@@ -27,7 +28,7 @@ class Playlists : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
+        enableEdgeToEdge(statusBarStyle = SystemBarStyle.dark(android.graphics.Color.TRANSPARENT))
 
 
 
@@ -97,6 +98,11 @@ class Playlists : AppCompatActivity() {
         playBinding.playListRV.layoutManager = GridLayoutManager(this@Playlists, 2)
         playlistadapter = PlayListAdapter(this, createPlaylist.musicPlaylitObj.ref)
         playBinding.playListRV.adapter = playlistadapter
+        playlistadapter.registerAdapterDataObserver(object : androidx.recyclerview.widget.RecyclerView.AdapterDataObserver() {
+            override fun onChanged() {
+                playBinding.emptyPlaylists.visibility = if (playlistadapter.itemCount == 0) View.VISIBLE else View.GONE
+            }
+        })
 
 
         //create new playlists

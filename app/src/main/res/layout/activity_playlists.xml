@@ -35,7 +35,7 @@
             android:id="@+id/profileBtn"
             android:layout_width="40dp"
             android:layout_height="40dp"
-            android:src="@drawable/musical_icon"
+            android:src="@drawable/cover_fallback"
             app:shapeAppearanceOverlay="@style/circle"
             android:clickable="true"
             android:focusable="true"
@@ -64,28 +64,28 @@
 
             <ImageView
                 android:id="@+id/searchIcon"
-                android:layout_width="32dp"
-                android:layout_height="32dp"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
                 android:src="@drawable/search"
                 android:clickable="true"
                 android:focusable="true"
-                android:padding="4dp"
+                android:padding="12dp"
                 android:background="?attr/selectableItemBackgroundBorderless"
                 android:scaleType="centerInside"
                 android:contentDescription="Search" />
 
             <ImageView
                 android:id="@+id/addPlaylist"
-                android:layout_width="32dp"
-                android:layout_height="32dp"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
                 android:layout_marginStart="8dp"
                 android:src="@drawable/plus"
                 android:clickable="true"
                 android:focusable="true"
-                android:padding="4dp"
+                android:padding="12dp"
                 android:background="?attr/selectableItemBackgroundBorderless"
                 android:scaleType="centerInside"
-                android:contentDescription="Add Profile" />
+                android:contentDescription="Create playlist" />
 
         </LinearLayout>
 
@@ -96,10 +96,20 @@
         android:id="@+id/secondLL"
         app:layout_constraintTop_toBottomOf="@id/mainLL"
         app:layout_constraintStart_toStartOf="parent"
-        android:gravity="end"
+        android:gravity="center_vertical"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
         android:background="@color/SpBlack"
         app:layout_constraintEnd_toEndOf="parent">
 
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/playlists_label"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:textColor="@color/white" />
         <ImageButton
             android:layout_width="24dp"
             android:layout_height="24dp"
@@ -109,11 +119,23 @@
         </ImageButton>
     </LinearLayout>
 
+        <TextView
+            android:id="@+id/emptyPlaylists"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="24dp"
+            android:text="@string/playlists_empty"
+            android:textColor="@color/subdued"
+            android:gravity="center"
+            android:visibility="gone"
+            app:layout_constraintTop_toTopOf="@id/playListRV"
+            app:layout_constraintBottom_toBottomOf="@id/playListRV" />
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/playListRV"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:paddingBottom="44dp"
+        android:layout_height="0dp"
+        android:padding="8dp"
+        app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/secondLL"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -131,7 +153,7 @@ android:id="@+id/navView"
 android:layout_width="wrap_content"
 android:layout_height="match_parent"
 android:layout_gravity="start"
-android:background="#1A1A1A"
+android:background="@color/moBlack"
 android:fitsSystemWindows="true"
 app:headerLayout="@layout/nav_header"
 app:itemIconTint="#FFFFFF"

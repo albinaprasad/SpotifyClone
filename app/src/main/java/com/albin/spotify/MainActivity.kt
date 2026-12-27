@@ -16,6 +16,7 @@ import android.view.Gravity
 import android.view.LayoutInflater
 import android.view.View
 import android.widget.Toast
+import androidx.activity.SystemBarStyle
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.constraintlayout.helper.widget.Carousel
@@ -59,10 +60,11 @@ class MainActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
+        enableEdgeToEdge(statusBarStyle = SystemBarStyle.dark(android.graphics.Color.TRANSPARENT))
 
         mainBinding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(mainBinding.root)
+        mainBinding.drawerlayout.setStatusBarBackgroundColor(getColor(R.color.library_top))
 
         // Request permission for the storage access
         requestPermission()
@@ -243,6 +245,7 @@ class MainActivity : AppCompatActivity() {
         mainBinding.recyclerView.setItemViewCacheSize(10)
         mainBinding.recyclerView.layoutManager = LinearLayoutManager(this)
         mainBinding.recyclerView.adapter = adapter
+        mainBinding.emptyLibrary.visibility = if (musicList.isEmpty()) View.VISIBLE else View.GONE
 
 
     }
@@ -372,7 +375,7 @@ class MainActivity : AppCompatActivity() {
     override fun onDestroy() {
         super.onDestroy()
 
-        if (player.isPlaying == false && player.musicservice != null) {
+        if (!isChangingConfigurations && !player.isPlaying && player.musicservice != null) {
             player.musicservice!!.stopForeground(STOP_FOREGROUND_REMOVE)
             player.musicservice!!.mediaPlayer!!.release()
             player.musicservice = null

@@ -1,35 +1,30 @@
-<?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="wrap_content"
-    android:layout_height="wrap_content"
-    android:id="@+id/favmain"
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:orientation="vertical"
-    android:layout_margin="15dp">
+    android:id="@+id/favmain"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:padding="6dp"
+    android:orientation="vertical">
 
     <com.google.android.material.imageview.ShapeableImageView
-        android:layout_width="80dp"
-        android:layout_height="80dp"
-        android:elevation="8dp"
         android:id="@+id/songImgF"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:adjustViewBounds="true"
         android:scaleType="centerCrop"
-        android:src="@drawable/img"
-        android:clickable="true"
-        app:shapeAppearanceOverlay="@style/corner_radius">
-
-    </com.google.android.material.imageview.ShapeableImageView>
+        app:shapeAppearanceOverlay="@style/AlbumCorners"
+        android:src="@drawable/cover_fallback" />
 
     <TextView
-        android:layout_marginTop="6dp"
-        android:layout_width="80dp"
-        android:clickable="true"
-        android:layout_height="wrap_content"
         android:id="@+id/songNameF"
-        android:text="Song NAME"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textSize="14sp"
         android:textColor="@color/white"
-        android:maxLines="2"
-        >
-
-    </TextView>
+        android:fontFamily="sans-serif-medium"
+        android:layout_marginTop="8dp"
+        android:ellipsize="end"
+        android:maxLines="1" />
 
 </LinearLayout>

@@ -30,22 +30,33 @@ class FavouriteAdapter(var context: Context, var musicList: List<Music>) :
         holder: favViewBinder,
         position: Int
     ) {
+        val grid = Favourites.isGrid
+        val row = holder.favBinding
+        val density = row.root.resources.displayMetrics.density
+        row.favmain.orientation = if (grid) android.widget.LinearLayout.VERTICAL else android.widget.LinearLayout.HORIZONTAL
+        row.favmain.gravity = android.view.Gravity.CENTER_VERTICAL
+        row.songImgF.layoutParams = row.songImgF.layoutParams.apply {
+            width = if (grid) ViewGroup.LayoutParams.MATCH_PARENT else (52 * density).toInt()
+            height = if (grid) ViewGroup.LayoutParams.WRAP_CONTENT else width
+        }
+        row.songNameF.setPadding(if (grid) 0 else (12 * density).toInt(), 0, 0, 0)
         Glide.with(context).load(
             musicList[position]
                 .imageuri
         ).apply(
             RequestOptions()
-                .placeholder(R.drawable.musical_icon)
+                .placeholder(musicList[position].fallbackCover)
         )
-            .circleCrop()
+            .centerCrop()
             .into(holder.favBinding.songImgF)
 
         holder.favBinding.songNameF.text = musicList[position].title
 
-        holder.favBinding.songImgF.setOnClickListener {
+        holder.favBinding.root.setOnClickListener {
 
             var favAdapterIntent = Intent(context, player::class.java)
             favAdapterIntent.setAction("FavAdapter")
+            favAdapterIntent.putExtra("index", position)
             favAdapterIntent.flags =
                 Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP
             context.startActivity(favAdapterIntent)

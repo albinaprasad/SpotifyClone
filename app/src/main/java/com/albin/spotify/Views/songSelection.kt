@@ -1,6 +1,7 @@
 package com.albin.spotify.Views
 
 import android.os.Bundle
+import androidx.activity.SystemBarStyle
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.SearchView
@@ -18,21 +19,21 @@ class songSelection : AppCompatActivity() {
     lateinit var selectBinding: ActivitySongSelectionBinding
     lateinit var selectAdapter: SongSelectionAdapter
 
-    var AllSongsArray = ArrayList<Music>()
+
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
+        enableEdgeToEdge(statusBarStyle = SystemBarStyle.dark(android.graphics.Color.TRANSPARENT))
         selectBinding = ActivitySongSelectionBinding.inflate(layoutInflater)
         setContentView(selectBinding.root)
 
         //adapter setUP
-        selectAdapter = SongSelectionAdapter(this@songSelection, MainActivity.musicList)
+        selectAdapter = SongSelectionAdapter(this@songSelection, ArrayList(MainActivity.musicList))
         selectBinding.recyclerViewS.setItemViewCacheSize(10)
         selectBinding.recyclerViewS.layoutManager = LinearLayoutManager(this)
         selectBinding.recyclerViewS.adapter = selectAdapter
 
-        AllSongsArray.addAll(MainActivity.musicList)
+
 
         //searchview set up
 
@@ -43,21 +44,11 @@ class songSelection : AppCompatActivity() {
 
             override fun onQueryTextChange(newText: String?): Boolean {
 
-                MainActivity.musicList.clear()
-                if (newText.isNullOrEmpty()) {
-                    MainActivity.musicList.addAll(AllSongsArray)
-                } else {
-                    var query = newText.lowercase()
-
-                    for (song in AllSongsArray) {
-                        var singername = song.singer.lowercase()
-                        var songname = song.title.lowercase()
-
-                        if (songname.contains(query) || singername.contains(query)) {
-                            MainActivity.musicList.add(song)
-                        }
-                    }
-
+                val query = newText.orEmpty().trim()
+                selectAdapter.musicList.clear()
+                MainActivity.musicList.filterTo(selectAdapter.musicList) { song ->
+                    song.title.contains(query, ignoreCase = true) ||
+                        song.artistLabel.contains(query, ignoreCase = true)
                 }
                 selectAdapter.notifyDataSetChanged()
 

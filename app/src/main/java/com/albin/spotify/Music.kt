@@ -17,6 +17,17 @@ data class Music(
 ) {
 
 
+    // Presentation only. Keep the original MediaStore values for storage and playback.
+    val artistLabel: String
+        get() = if (singer.isBlank() || singer == "<unknown>") "Unknown artist" else singer
+
+    val fallbackCover: Int
+        get() = when ((id.hashCode() and Int.MAX_VALUE) % 3) {
+            0 -> R.drawable.cover_sunset
+            1 -> R.drawable.cover_waves
+            else -> R.drawable.cover_fallback
+        }
+
     fun formatDuration(milliseconds: Long): String {
         val totalSeconds = milliseconds / 1000
         val minutes = totalSeconds / 60
